@@ -25,7 +25,7 @@ const open = (path) =>
   );
 
 test("la page Films affiche titre, année et note", async () => {
-  mockApi({ "/movie/popular": page([MOVIE]) });
+  mockApi({ "/trending/movie/week": page([MOVIE]) });
   open("/movie");
   const card = await screen.findByRole("link", { name: /le phare/i });
   expect(card).toHaveAttribute("href", "/movie/1");
@@ -34,7 +34,7 @@ test("la page Films affiche titre, année et note", async () => {
 });
 
 test("la page Séries n'affiche pas de note sans vote", async () => {
-  mockApi({ "/tv/popular": page([SHOW]) });
+  mockApi({ "/trending/tv/week": page([SHOW]) });
   open("/serie");
   const card = await screen.findByRole("link", { name: /la série/i });
   expect(card).toHaveAttribute("href", "/serie/2");
@@ -42,7 +42,7 @@ test("la page Séries n'affiche pas de note sans vote", async () => {
 });
 
 test("la recherche interroge l'API puis propose l'autre catalogue si rien ne correspond", async () => {
-  mockApi({ "/movie/popular": page([MOVIE]), "/search/movie": page([]) });
+  mockApi({ "/trending/movie/week": page([MOVIE]), "/search/movie": page([]) });
   open("/movie");
   userEvent.type(screen.getByLabelText(/rechercher un film/i), "a&b");
   const link = await screen.findByRole("link", { name: /chercher dans les séries/i });
@@ -77,7 +77,7 @@ test("un titre inconnu mène à la page introuvable", async () => {
 });
 
 test("une panne réseau permet de réessayer", async () => {
-  mockApi({ "/movie/popular": page([MOVIE]) });
+  mockApi({ "/trending/movie/week": page([MOVIE]) });
   const working = global.fetch;
   global.fetch = jest.fn().mockRejectedValue(new TypeError("Failed to fetch"));
   open("/movie");

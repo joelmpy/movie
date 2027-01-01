@@ -37,7 +37,7 @@ function Catalog({ type }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    const path = request.query ? `/search/${type}` : `/${type}/popular`;
+    const path = request.query ? `/search/${type}` : `/trending/${type}/week`;
     const params = { page: request.page };
     if (request.query) params.query = request.query;
 
@@ -75,7 +75,7 @@ function Catalog({ type }) {
     <div className="wrap catalog">
       <h1>{title}</h1>
       <SearchForm value={text} onChange={setText} label={`Rechercher ${type === "tv" ? "une série" : "un film"}`} placeholder={`Titre ${type === "tv" ? "d'une série" : "d'un film"}`} />
-      <h2 aria-live="polite">{query ? `Résultats pour « ${query} »` : "Les plus populaires en ce moment"}</h2>
+      <h2 aria-live="polite">{query ? `Résultats pour « ${query} »` : "Les plus populaires cette semaine"}</h2>
 
       {empty && (
         <div className="message">
