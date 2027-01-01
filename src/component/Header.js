@@ -1,30 +1,22 @@
-import React from "react"
-import { Link } from "react-router-dom"
-import "../style/header.css"
+import { Link, NavLink } from "react-router-dom";
 
-
-function Header () {
-    return (
-        <div className="nav">
-        <header className="header">
-          <div>
-            <span>LOGO 😊👌</span>
-          </div>
-        </header>
-        <nav className="nav-bar">
-          <ul className="nav-link">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/movie">Movie</Link></li>
-            <li><Link to="/serie">Serie</Link></li>
-          </ul>
+function Header() {
+  return (
+    <header className="header">
+      <div className="wrap">
+        <Link className="logo" to="/">
+          Movie
+        </Link>
+        <nav aria-label="Navigation principale">
+          <NavLink to="/" end>
+            Accueil
+          </NavLink>
+          <NavLink to="/movie">Films</NavLink>
+          <NavLink to="/serie">Séries</NavLink>
         </nav>
-
-        <div>
-          
-        </div>
-
       </div>
-    )
+    </header>
+  );
 }
 
-export default Header
+export default Header;
